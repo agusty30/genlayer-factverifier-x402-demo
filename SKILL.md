@@ -98,11 +98,15 @@ curl -s "https://genlayer-factverifier.vercel.app/api/claim/claim_1"
    consensus by semantic equivalence. `GET /api/claim/<id>` reads the
    on-chain claim back.
 
-Code: the API, frontend, and contract live in the FactVerifier repo,
-https://github.com/agusty30/genlayer-factverifier:
-`frontend/app/api/verify/route.ts`,
-`frontend/app/api/claim/[id]/route.ts`,
-`frontend/lib/genlayer/server.ts` (genlayer-js v2, bundled `studioDevnet`
-chain). Contract: `contracts/fact_verifier.py`
-(`0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11` on GenLayer Studio Dev, chain
-61997). This demo repo holds only the client and this skill.
+Code, in this repo, so the consensus workflow can be traced end to end:
+client (`scripts/x402-demo-client.mjs`) -> `GET /api/verify`
+(`frontend/app/api/verify/route.ts`, wrapped in `withX402`) ->
+`submitClaimServer` (`frontend/lib/genlayer/server.ts`, genlayer-js v2,
+bundled `studioDevnet` chain) -> `submit_claim` on the FactVerifier
+Intelligent Contract (`contracts/fact_verifier.py`,
+`0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11` on GenLayer Studio Dev, chain
+61997). The verdict is polled back through `GET /api/claim/<id>`
+(`frontend/app/api/claim/[id]/route.ts`). This is the live implementation
+deployed at https://genlayer-factverifier.vercel.app. The full FactVerifier
+project, including the frontend, lives at
+https://github.com/agusty30/genlayer-factverifier.

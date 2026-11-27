@@ -36,12 +36,24 @@ The client runs the full flow: unpaid request (expect 402), paid request
 See SKILL.md for the full guide, options, and funding a payer wallet
 (Circle faucet, 10 USDC per claim).
 
-## Where the contract lives
+## Repository layout
 
-The FactVerifier intelligent contract itself lives in
-https://github.com/agusty30/genlayer-factverifier (contract
-0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11 on GenLayer Studio Dev, chain 61997,
-explorer:
-https://explorer-studio-dev.genlayer.com/address/0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11).
-This repo holds only the demo client and the skill; the API, frontend, and
-contract stay in the FactVerifier repo.
+- `scripts/x402-demo-client.mjs`: the demo client (unpaid 402 check, paid
+  request, verdict polling).
+- `contracts/fact_verifier.py`: the FactVerifier Intelligent Contract, the
+  claimed verification source. Deployed at
+  0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11 on GenLayer Studio Dev, chain
+  61997, explorer:
+  https://explorer-studio-dev.genlayer.com/address/0xD0C23F62660e68fF2A6D70369aF33CDE5822fe11
+- `frontend/app/api/verify/route.ts`: the paid API route, wrapped in
+  `withX402`, which submits each claim to the contract.
+- `frontend/lib/genlayer/server.ts`: the server-side GenLayer client,
+  `submitClaimServer`, which builds and sends the `submit_claim`
+  transaction.
+- `frontend/app/api/claim/[id]/route.ts`: the free polling route that reads
+  the verdict back from the contract.
+
+This API code is the live implementation deployed at
+https://genlayer-factverifier.vercel.app. The full FactVerifier project,
+including the frontend, lives at
+https://github.com/agusty30/genlayer-factverifier.
